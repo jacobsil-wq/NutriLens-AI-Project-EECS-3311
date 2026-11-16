@@ -1,0 +1,754 @@
+/* NutriLens Aurora · JavaFX 21 / no external UI library or downloaded fonts.
+   Deliberately dark-first, with a fully supported light theme. */
+.app-shell {
+    nl-bg: #f0f4fb;
+    nl-card: #ffffff;
+    nl-field: #f8faff;
+    nl-text: #16233e;
+    nl-muted: #6b7b95;
+    nl-border: #dce5f2;
+    nl-accent: #5068db;
+    nl-accent-strong: #364dc4;
+    nl-teal: #158d83;
+    nl-subtle: #ecf0ff;
+    nl-code: #f7faff;
+    nl-rail: #e6ecf7;
+    nl-ring: #e3e9f5;
+    -fx-background-color: nl-bg;
+    -fx-font-family: "Avenir Next";
+    -fx-font-size: 13px;
+}
+.app-shell.dark {
+    nl-bg: #090f1e;
+    nl-card: #121e33;
+    nl-field: #0d172a;
+    nl-text: #ebf1ff;
+    nl-muted: #97a9c8;
+    nl-border: #263650;
+    nl-accent: #8ca2ff;
+    nl-accent-strong: #6679f5;
+    nl-teal: #72e5d3;
+    nl-subtle: #1d2b48;
+    nl-code: #0b1527;
+    nl-rail: #0d1728;
+    nl-ring: #2b3b57;
+}
+.app-shell .label { -fx-text-fill: nl-text; }
+.app-shell .muted-note { -fx-text-fill: nl-muted; -fx-font-size: 11.5px; -fx-line-spacing: 2px; }
+
+/* Masthead and fixed navigation. */
+.app-header {
+    -fx-padding: 18 30 18 28;
+    -fx-background-color: nl-card;
+    -fx-border-width: 0 0 1 0;
+    -fx-border-color: nl-border;
+}
+.app-shell .brand-symbol {
+    -fx-background-color: linear-gradient(to bottom right, #9c8dff, #547ef5);
+    -fx-background-radius: 15;
+    -fx-text-fill: white;
+    -fx-font-size: 27px;
+    -fx-font-weight: bold;
+    -fx-alignment: center;
+    -fx-min-width: 49px;
+    -fx-min-height: 49px;
+    -fx-max-width: 49px;
+    -fx-max-height: 49px;
+    -fx-effect: dropshadow(gaussian, rgba(96,109,244,0.31), 20, 0.15, 0, 5);
+}
+.app-shell .brand-title { -fx-font-size: 22px; -fx-font-weight: bold;; }
+.app-shell .brand-subtitle { -fx-font-size: 10px; -fx-text-fill: nl-muted; -fx-font-weight: bold; }
+.app-shell .runtime-chip {
+    -fx-font-size: 10px; -fx-font-weight: bold; -fx-text-fill: nl-teal;
+    -fx-background-color: nl-subtle; -fx-background-radius: 20; -fx-padding: 9 13;
+}
+.app-sidebar {
+    -fx-background-color: nl-rail;
+    -fx-border-color: nl-border;
+    -fx-border-width: 0 1 0 0;
+}
+.sidebar-links { -fx-padding: 28 17 12 17; }
+.app-shell .sidebar-kicker {
+    -fx-text-fill: nl-muted; -fx-font-size: 10px; -fx-font-weight: bold;
+    -fx-padding: 5 9 0 9;
+}
+.app-shell .button.nav-link {
+    -fx-font-size: 12px; -fx-font-weight: bold;
+    -fx-alignment: center-left; -fx-padding: 13 13;
+    -fx-background-color: transparent; -fx-text-fill: nl-muted;
+    -fx-background-radius: 11;
+}
+.app-shell .button.nav-link:hover {
+    -fx-background-color: nl-subtle; -fx-text-fill: nl-accent;
+}
+.app-shell .button.sidebar-action {
+    -fx-background-color: linear-gradient(to right, #7976f4, #567bf3);
+    -fx-text-fill: white; -fx-background-radius: 10;
+    -fx-padding: 13; -fx-alignment: center-left;
+}
+.app-shell .button.sidebar-secondary {
+    -fx-background-color: nl-card; -fx-border-color: nl-border;
+    -fx-border-width: 1; -fx-text-fill: nl-text;
+    -fx-alignment: center-left; -fx-padding: 12;
+}
+.app-shell .sidebar-help {
+    -fx-background-color: nl-subtle; -fx-background-radius: 13;
+    -fx-padding: 18; -fx-spacing: 8;
+    -fx-border-color: nl-border; -fx-border-radius: 13;
+    -fx-border-width: 1;
+    -fx-margin: 15;
+}
+.app-shell .sidebar-help > .label:first-child {
+    -fx-text-fill: nl-accent; -fx-font-size: 10px; -fx-font-weight: bold;
+}
+.app-shell .app-sidebar .sidebar-help { -fx-translate-y: -18; }
+
+/* Scrolling editorial canvas. */
+.app-content { -fx-padding: 24 30 35 30; -fx-background-color: nl-bg; }
+.main-scroll, .main-scroll > .viewport {
+    -fx-background-color: nl-bg; -fx-background-insets: 0; -fx-padding: 0;
+}
+.main-scroll .scroll-bar:vertical { -fx-pref-width: 9; -fx-background-color: nl-bg; }
+.main-scroll .scroll-bar:vertical .thumb { -fx-background-color: nl-border; -fx-background-radius: 10; }
+.main-scroll .scroll-bar:vertical .track { -fx-background-color: nl-bg; }
+.main-scroll .scroll-bar:vertical .increment-button,
+.main-scroll .scroll-bar:vertical .decrement-button { -fx-pref-height: 0; -fx-opacity: 0; }
+.app-shell .section-index { -fx-font-size: 10px; -fx-font-weight: bold; -fx-text-fill: nl-teal; }
+.app-shell .section-heading { -fx-font-size: 21px; -fx-font-weight: bold; }
+.app-shell .section-title { -fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: nl-accent; }
+.app-shell .section-subtitle { -fx-font-size: 11px; -fx-text-fill: nl-muted; }
+.app-shell .page-footer {
+    -fx-padding: 20 3 6 3; -fx-text-fill: nl-muted;
+    -fx-font-size: 10px; -fx-font-weight: bold;
+}
+
+/* Dramatic, designed hero. */
+.hero-banner {
+    -fx-background-color: linear-gradient(to bottom right, #152442, #302e70 62%, #225d74);
+    -fx-background-radius: 22;
+    -fx-padding: 30 34;
+    -fx-effect: dropshadow(gaussian, rgba(8,14,39,0.25), 24, 0.10, 0, 8);
+}
+.app-shell .hero-eyebrow { -fx-text-fill: #a6ebec; -fx-font-size: 10px; -fx-font-weight: bold; }
+.app-shell .hero-title {
+    -fx-text-fill: white; -fx-font-size: 36px; -fx-font-weight: bold;
+    -fx-line-spacing: 0;
+}
+.app-shell .hero-description {
+    -fx-text-fill: #cedcf7; -fx-font-size: 12.5px;
+    -fx-max-width: 450px; -fx-line-spacing: 3;
+}
+.app-shell .hero-step {
+    -fx-text-fill: #d8e7ff; -fx-font-size: 10px; -fx-font-weight: bold;
+    -fx-background-color: rgba(255,255,255,0.10);
+    -fx-border-color: rgba(255,255,255,0.15);
+    -fx-border-width: 1; -fx-border-radius: 20;
+    -fx-background-radius: 20; -fx-padding: 8 11;
+}
+.hero-artwork {
+    -fx-background-color: radial-gradient(center 50% 50%, radius 74%,
+       rgba(132,175,255,0.25), rgba(132,175,255,0.02));
+    -fx-background-radius: 180;
+    -fx-min-height: 215;
+    -fx-padding: 20;
+}
+.app-shell .hero-artwork .label { -fx-text-fill: #a9c7ec; -fx-font-size: 9px; -fx-font-weight: bold; }
+.app-shell .hero-artwork .hero-monogram {
+    -fx-font-size: 68px; -fx-font-weight: bold; -fx-text-fill: white;
+    -fx-effect: dropshadow(gaussian, rgba(138,203,255,0.55), 28, 0.10, 0, 0);
+}
+
+/* Capture cards / main panel. */
+.capture-tile, .surface-card {
+    -fx-background-color: nl-card;
+    -fx-background-radius: 17;
+    -fx-border-color: nl-border;
+    -fx-border-width: 1;
+    -fx-border-radius: 17;
+    -fx-effect: dropshadow(gaussian, rgba(0,10,32,0.10), 18, 0.06, 0, 4);
+}
+.capture-tile { -fx-padding: 19 20; }
+.surface-card { -fx-padding: 22; }
+.app-shell .capture-symbol {
+    -fx-font-size: 31px; -fx-font-weight: bold; -fx-text-fill: nl-teal;
+    -fx-background-color: nl-subtle; -fx-background-radius: 12;
+    -fx-alignment: center; -fx-min-width: 56; -fx-min-height: 56;
+}
+.app-shell .capture-kicker { -fx-font-size: 9px; -fx-font-weight: bold; -fx-text-fill: nl-teal; }
+.app-shell .capture-title { -fx-font-size: 16px; -fx-font-weight: bold; }
+.app-shell .button.capture-button {
+    -fx-background-color: nl-subtle; -fx-text-fill: nl-accent;
+    -fx-padding: 11 16; -fx-alignment: center;
+}
+.app-shell .button.capture-button:hover { -fx-background-color: nl-border; }
+
+.app-shell .field-label { -fx-font-weight: bold; -fx-font-size: 10px; -fx-text-fill: nl-muted; }
+.app-shell .text-field, .app-shell .combo-box-base, .app-shell .text-area {
+    -fx-background-color: nl-field; -fx-background-insets: 0;
+    -fx-background-radius: 9; -fx-border-radius: 9;
+    -fx-border-color: nl-border; -fx-border-width: 1;
+    -fx-text-fill: nl-text; -fx-prompt-text-fill: nl-muted;
+    -fx-highlight-fill: nl-accent; -fx-highlight-text-fill: white;
+}
+.app-shell .text-field, .app-shell .combo-box-base {
+    -fx-min-height: 41; -fx-pref-height: 41; -fx-padding: 0 11;
+    -fx-font-size: 12px;
+}
+.app-shell .text-field:focused, .app-shell .combo-box-base:focused, .app-shell .text-area:focused {
+    -fx-border-color: nl-accent; -fx-border-width: 1.5;
+}
+.app-shell .combo-box .list-cell { -fx-text-fill: nl-text; -fx-background-color: transparent; }
+.app-shell .combo-box .arrow { -fx-background-color: nl-muted; }
+.app-shell .text-area .content { -fx-background-color: nl-field; -fx-background-radius: 8; }
+.app-shell .text-area .scroll-pane, .app-shell .text-area .scroll-pane > .viewport {
+    -fx-background-color: nl-field; -fx-background-radius: 8;
+}
+.app-shell .button {
+    -fx-background-color: nl-subtle; -fx-text-fill: nl-text;
+    -fx-background-radius: 10; -fx-border-radius: 10;
+    -fx-cursor: hand; -fx-padding: 11 14;
+    -fx-font-weight: bold; -fx-font-size: 11px; -fx-alignment: center-left;
+}
+.app-shell .button:hover { -fx-opacity: 0.88; }
+.app-shell .button:pressed { -fx-opacity: 0.75; }
+.app-shell .button:disabled { -fx-opacity: 0.45; }
+.app-shell .button.primary-button {
+    -fx-background-color: linear-gradient(to right, #7976f4, #567bf3);
+    -fx-text-fill: white; -fx-padding: 16 19; -fx-font-size: 13px;
+    -fx-alignment: center;
+    -fx-effect: dropshadow(gaussian, rgba(87,108,239,0.26), 13, 0.07, 0, 4);
+}
+.app-shell .button.accent-button {
+    -fx-background-color: nl-subtle; -fx-text-fill: nl-accent; -fx-alignment: center;
+}
+.app-shell .button.secondary-button {
+    -fx-background-color: nl-accent-strong; -fx-text-fill: white; -fx-alignment: center;
+}
+.app-shell .button.theme-button {
+    -fx-background-color: nl-field; -fx-border-color: nl-border;
+    -fx-border-width: 1; -fx-alignment: center;
+}
+.app-shell .button.tool-button {
+    -fx-background-color: nl-field; -fx-border-color: nl-border;
+    -fx-border-width: 1;
+}
+.app-shell .button.tool-button:hover, .app-shell .button.theme-button:hover {
+    -fx-background-color: nl-subtle;
+}
+.app-shell .separator .line { -fx-border-color: nl-border; -fx-border-width: 1 0 0 0; }
+
+/* Rich analysis summary. */
+.score-hero {
+    -fx-background-color: linear-gradient(to right, #17274a, #1b3158);
+    -fx-background-radius: 15; -fx-padding: 20 20;
+    -fx-min-height: 188;
+}
+.app-shell .score-hero .label { -fx-text-fill: white; }
+.app-shell .summary-text > .label:first-child {
+    -fx-text-fill: #a6c4f5; -fx-font-size: 10px; -fx-font-weight: bold;
+}
+.app-shell .summary-name {
+    -fx-font-size: 19px; -fx-font-weight: bold; -fx-text-fill: white;
+}
+.app-shell .score-hero .muted-note { -fx-text-fill: #a9bfdd; -fx-font-size: 10px; }
+.app-shell .status-pill {
+    -fx-background-color: rgba(130,220,218,0.13); -fx-background-radius: 20;
+    -fx-padding: 6 9; -fx-text-fill: #8ff0e0; -fx-font-size: 9px;
+    -fx-font-weight: bold;
+}
+.app-shell .score-track { -fx-stroke: #33466d; -fx-stroke-width: 11; }
+.app-shell .score-arc { -fx-stroke: #78e6d4; -fx-stroke-width: 11; }
+.app-shell .score-value { -fx-text-fill: white; -fx-font-size: 37px; -fx-font-weight: bold; }
+.app-shell .score-denominator { -fx-text-fill: #aec7e5; -fx-font-size: 10px; -fx-font-weight: bold; }
+.coverage-box {
+    -fx-background-color: nl-field; -fx-border-color: nl-border;
+    -fx-border-width: 1; -fx-border-radius: 11;
+    -fx-background-radius: 11; -fx-padding: 13 16;
+}
+.app-shell .data-value { -fx-text-fill: nl-teal; -fx-font-weight: bold; -fx-font-size: 18px; }
+.macro-profile {
+    -fx-background-color: nl-field; -fx-padding: 17;
+    -fx-background-radius: 12; -fx-border-color: nl-border;
+    -fx-border-radius: 12; -fx-border-width: 1;
+}
+.app-shell .macro-profile > .label:first-child {
+    -fx-font-size: 10px; -fx-font-weight: bold; -fx-text-fill: nl-muted;
+}
+.app-shell .macro-label { -fx-text-fill: nl-text; -fx-font-size: 11px; }
+.app-shell .macro-value { -fx-text-fill: nl-muted; -fx-font-size: 11px; -fx-font-weight: bold; }
+.macro-bar { -fx-pref-height: 7; -fx-min-height: 7; -fx-max-height: 7; }
+.macro-bar > .track { -fx-background-color: nl-border; -fx-background-radius: 10; }
+.macro-bar > .bar { -fx-background-radius: 10; -fx-background-insets: 0; }
+.macro-bar.protein-bar > .bar { -fx-background-color: #80d9c7; }
+.macro-bar.carbs-bar > .bar { -fx-background-color: #9f9cf9; }
+.macro-bar.fat-bar > .bar { -fx-background-color: #f2b875; }
+.app-shell .report-output {
+    -fx-font-family: "Menlo", "SF Mono", "Monospaced";
+    -fx-font-size: 11.5px; -fx-background-color: nl-code;
+}
+.report-output .content { -fx-background-color: nl-code; }
+.serving-bar {
+    -fx-background-color: nl-field; -fx-background-radius: 10;
+    -fx-padding: 11 12;
+}
+.app-shell .serving-bar > .label { -fx-font-weight: bold; -fx-font-size: 10px; -fx-text-fill: nl-muted; }
+.tool-card { -fx-padding: 22; }
+.tool-card .button { -fx-min-height: 43; }
+
+/* Matching native JavaFX popups and saved-product comparison window. */
+.nutrilens-dialog {
+    nl-card: #ffffff; nl-field: #f7f9fd; nl-text: #182544;
+    nl-border: #dce5f2; nl-accent: #5068db; nl-muted: #6b7b95;
+    -fx-background-color: nl-card;
+}
+.nutrilens-dialog.dark {
+    nl-card: #121e33; nl-field: #0d172a; nl-text: #edf2ff;
+    nl-border: #263650; nl-accent: #a7b5ff; nl-muted: #95a7c6;
+    -fx-background-color: nl-card;
+}
+.nutrilens-dialog .header-panel { -fx-background-color: nl-field; -fx-padding: 20; }
+.nutrilens-dialog .header-panel .label { -fx-text-fill: nl-text; -fx-font-weight: bold; }
+.nutrilens-dialog .content.label { -fx-text-fill: nl-text; }
+.nutrilens-dialog .button-bar { -fx-background-color: nl-card; -fx-padding: 12; }
+.nutrilens-dialog .button {
+    -fx-background-color: nl-field; -fx-text-fill: nl-text;
+    -fx-border-color: nl-border; -fx-border-radius: 9;
+    -fx-background-radius: 9; -fx-font-weight: bold; -fx-cursor: hand;
+    -fx-padding: 9 14;
+}
+.nutrilens-dialog .button:default { -fx-background-color: #6579ee; -fx-text-fill: white; }
+.nutrilens-dialog .text-field, .nutrilens-dialog .combo-box-base, .nutrilens-dialog .list-view {
+    -fx-background-color: nl-field; -fx-text-fill: nl-text;
+    -fx-border-color: nl-border; -fx-border-radius: 8;
+}
+.nutrilens-dialog .label { -fx-text-fill: nl-text; }
+.nutrilens-dialog .list-cell { -fx-background-color: nl-field; -fx-text-fill: nl-text; }
+.nutrilens-dialog .list-cell:filled:selected { -fx-background-color: #465d9d; -fx-text-fill: white; }
+.comparison-content { -fx-background-color: nl-bg; -fx-padding: 25; }
+.comparison-content .label { -fx-text-fill: nl-text; }
+
+/* Constellation: bespoke visual identity, light-reflecting surfaces, editorial data. */
+.app-shell.dark {
+    nl-bg: #071120;
+    nl-card: #102238;
+    nl-field: #0c1b2f;
+    nl-text: #f0f7ff;
+    nl-muted: #a5b7cf;
+    nl-border: #24415a;
+    nl-accent: #9cafff;
+    nl-accent-strong: #625de1;
+    nl-teal: #72e6d7;
+    nl-subtle: #1a3149;
+    nl-code: #09182c;
+    nl-rail: #0b1a2e;
+    nl-ring: #2c4b67;
+}
+.app-shell .app-header {
+    -fx-padding: 12 30 12 24;
+    -fx-background-color: linear-gradient(to right, nl-card 0%, nl-card 70%, nl-field 100%);
+}
+.app-shell .brand-image {
+    -fx-effect: dropshadow(gaussian, rgba(48,217,231,0.35), 17, 0.10, 0, 3);
+}
+.app-shell .brand-title { -fx-font-size: 25px; -fx-font-weight: 900; }
+.app-shell .button.header-chat-button {
+    -fx-background-color: linear-gradient(to right, #168b9a, #5b63c9);
+    -fx-background-radius: 11;
+    -fx-text-fill: white;
+    -fx-padding: 12 18;
+    -fx-font-size: 11px;
+    -fx-border-width: 1;
+    -fx-border-color: rgba(180,239,255,0.16);
+    -fx-border-radius: 11;
+}
+.app-shell .hero-banner {
+    -fx-background-color: linear-gradient(to bottom right, #0c2743 0%, #192b67 40%, #433b87 70%, #126274 100%);
+    -fx-background-radius: 26;
+    -fx-border-color: rgba(133,230,255,0.18);
+    -fx-border-radius: 26;
+    -fx-border-width: 1;
+    -fx-padding: 36 44;
+    -fx-effect: dropshadow(gaussian, rgba(2,9,34,0.36), 29, 0.12, 0, 10);
+}
+.app-shell .hero-title { -fx-font-size: 40px; -fx-font-weight: 900; }
+.app-shell .hero-description { -fx-font-size: 13px; -fx-text-fill: #d6eaf9; }
+.app-shell .hero-artwork {
+    -fx-background-color: radial-gradient(center 48% 45%, radius 76%, rgba(76,235,225,0.25), rgba(85,98,228,0.02));
+    -fx-padding: 5 12 10 12;
+    -fx-min-width: 256;
+    -fx-min-height: 270;
+}
+.app-shell .hero-logo {
+    -fx-effect: dropshadow(gaussian, rgba(56,249,244,0.16), 26, 0.22, 0, 5);
+}
+.app-shell .button.hero-cta, .app-shell .button.hero-ghost {
+    -fx-font-size: 11px;
+    -fx-padding: 12 17;
+    -fx-background-radius: 11;
+    -fx-border-radius: 11;
+}
+.app-shell .button.hero-cta {
+    -fx-background-color: #7ce7d9;
+    -fx-text-fill: #0c243a;
+    -fx-effect: dropshadow(gaussian, rgba(58,233,206,0.18), 11, 0.13, 0, 3);
+}
+.app-shell .button.hero-ghost {
+    -fx-background-color: rgba(255,255,255,0.12);
+    -fx-border-color: rgba(218,247,255,0.29);
+    -fx-text-fill: #ffffff;
+}
+.app-shell .studio-metrics { -fx-spacing: 12; }
+.app-shell .insight-tile {
+    -fx-background-color: nl-card;
+    -fx-background-radius: 17;
+    -fx-border-color: nl-border;
+    -fx-border-radius: 17;
+    -fx-border-width: 1;
+    -fx-padding: 20 24;
+    -fx-min-width: 200;
+    -fx-pref-width: 290;
+    -fx-effect: dropshadow(gaussian, rgba(0,8,27,0.09), 16, 0.06, 0, 4);
+}
+.app-shell .metric-eyebrow { -fx-text-fill: nl-muted; -fx-font-size: 10px; -fx-font-weight: bold; }
+.app-shell .metric-number { -fx-font-size: 23px; -fx-font-weight: 900; }
+.app-shell .metric-teal { -fx-text-fill: #2acbb4; }
+.app-shell .metric-violet { -fx-text-fill: #9c9dff; }
+.app-shell .metric-amber { -fx-text-fill: #d7ad65; -fx-font-size: 17px; }
+.app-shell .surface-card, .app-shell .capture-tile {
+    -fx-background-radius: 20;
+    -fx-border-radius: 20;
+    -fx-effect: dropshadow(gaussian, rgba(0,8,34,0.13), 22, 0.08, 0, 6);
+}
+.app-shell .surface-card { -fx-padding: 26; }
+.app-shell .section-heading { -fx-font-size: 23px; -fx-font-weight: 900; }
+.app-shell .field-label { -fx-font-size: 10px; }
+.app-shell .button.primary-button {
+    -fx-background-color: linear-gradient(to right, #22bfb9, #516ee2);
+    -fx-background-radius: 13;
+    -fx-padding: 17 21;
+    -fx-effect: dropshadow(gaussian, rgba(64,179,224,0.18), 15, 0.08, 0, 4);
+}
+.app-shell .button.chat-action-button {
+    -fx-background-color: linear-gradient(to right, #1b9f9f, #6755c8);
+    -fx-text-fill: #ffffff;
+    -fx-background-radius: 11;
+    -fx-padding: 13;
+}
+.app-shell .report-output { -fx-font-family: "Avenir Next", "Arial"; -fx-font-size: 12px; }
+.app-shell .score-hero {
+    -fx-background-color: linear-gradient(to right, #102b4b, #282e65);
+    -fx-border-color: rgba(103,214,232,0.15);
+    -fx-border-radius: 17;
+    -fx-background-radius: 17;
+    -fx-border-width: 1;
+}
+.app-shell .score-arc { -fx-stroke: #83f7d9; }
+.app-shell .button.nav-link:focused, .app-shell .button:focused {
+    -fx-border-color: #58cfc9;
+    -fx-border-width: 1.3;
+}
+
+/* Separate, dedicated multi-turn product chat. No dependency beyond JavaFX. */
+.chat-shell { -fx-background-color: nl-bg; }
+.chat-header {
+    -fx-padding: 25 28;
+    -fx-background-color: linear-gradient(to right, #112a48, #293269);
+    -fx-border-color: rgba(255,255,255,0.10);
+    -fx-border-width: 0 0 1 0;
+}
+.app-shell .chat-header .label { -fx-text-fill: #eefaff; }
+.app-shell .chat-header .chat-heading > .label:first-child {
+    -fx-font-size: 10px; -fx-font-weight: bold; -fx-text-fill: #83e5d2;
+}
+.app-shell .chat-header .chat-title { -fx-font-size: 27px; -fx-font-weight: 900; }
+.app-shell .chat-header .muted-note { -fx-text-fill: #bdcfe9; }
+.chat-scroll, .chat-scroll > .viewport { -fx-background-color: nl-bg; -fx-background-insets: 0; }
+.chat-messages { -fx-padding: 30 28; -fx-spacing: 14; }
+.app-shell .chat-bubble {
+    -fx-background-radius: 16;
+    -fx-border-radius: 16;
+    -fx-padding: 15 18;
+    -fx-spacing: 6;
+}
+.app-shell .chat-bubble.chat-user {
+    -fx-background-color: #213a62;
+    -fx-border-color: #365383;
+    -fx-border-width: 1;
+}
+.app-shell .chat-bubble.chat-assistant {
+    -fx-background-color: nl-card;
+    -fx-border-color: nl-border;
+    -fx-border-width: 1;
+}
+.app-shell .chat-speaker { -fx-font-size: 9px; -fx-font-weight: 900; -fx-text-fill: #79e7db; }
+.app-shell .chat-bubble-text { -fx-font-size: 13px; -fx-line-spacing: 4px; }
+.app-shell .chat-footer {
+    -fx-padding: 22 26;
+    -fx-spacing: 10;
+    -fx-background-color: nl-card;
+    -fx-border-color: nl-border;
+    -fx-border-width: 1 0 0 0;
+}
+.app-shell .chat-composer { -fx-spacing: 12; -fx-alignment: center-left; }
+.app-shell .text-area.chat-composer-input { -fx-pref-row-count: 2; -fx-font-size: 13px; }
+.app-shell .button.chat-send {
+    -fx-background-color: linear-gradient(to right, #18b7bd, #665de1);
+    -fx-text-fill: white;
+    -fx-padding: 16 22;
+}
+.app-shell .button.chat-reset {
+    -fx-background-color: nl-subtle;
+    -fx-text-fill: nl-muted;
+}
+.app-shell .chat-status { -fx-font-size: 11px; }
+
+.app-shell .chat-user .chat-bubble-text { -fx-text-fill: #ffffff; }
+.app-shell .chat-user .chat-speaker { -fx-text-fill: #9cf5ed; }
+
+/* NutriLens Finale | refreshed interface identity, progressive panels */
+.app-shell.dark {
+    nl-bg: #080d19;
+    nl-card: #101b30;
+    nl-field: #0d1627;
+    nl-border: #293957;
+    nl-accent: #a3a0ff;
+    nl-accent-strong: #786ffa;
+    nl-teal: #64e8d1;
+    nl-rail: #0b1426;
+    nl-subtle: #192a47;
+    nl-ring: #2b4062;
+}
+.app-header {
+    -fx-border-width: 0 0 1 0;
+    -fx-border-color: nl-border;
+    -fx-padding: 17 30;
+}
+.app-shell .brand-title { -fx-font-size: 24px; -fx-font-weight: bold; }
+.app-shell .brand-subtitle {  }
+.hero-banner {
+    -fx-background-color: linear-gradient(to bottom right, #101e38 0%, #292366 53%, #0c6872 100%);
+    -fx-border-color: rgba(168,208,255,0.23);
+    -fx-border-width: 1;
+    -fx-border-radius: 24;
+    -fx-background-radius: 24;
+    -fx-effect: dropshadow(gaussian, rgba(19,25,76,0.52), 34, 0.17, 0, 10);
+}
+.app-shell .hero-title { -fx-font-size: 39px; -fx-font-weight: 900; }
+.app-shell .hero-eyebrow {
+    -fx-background-color: rgba(100,232,209,0.12);
+    -fx-padding: 9 13;
+    -fx-background-radius: 24;
+    -fx-text-fill: #95f4e8;
+}
+.capture-tile {
+    -fx-border-width: 1;
+    -fx-effect: dropshadow(gaussian, rgba(28,26,86,0.12), 24, 0.10, 0, 6);
+}
+.capture-tile:hover {
+    -fx-border-color: #7f8bce;
+    -fx-effect: dropshadow(gaussian, rgba(99,115,222,0.24), 22, 0.14, 0, 6);
+}
+.app-shell .button.primary-button,
+.app-shell .button.sidebar-action {
+    -fx-background-color: linear-gradient(to right, #7257e7 0%, #536bfc 55%, #298dad 100%);
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+.app-shell .button.primary-button:hover,
+.app-shell .button.sidebar-action:hover {
+    -fx-effect: dropshadow(gaussian, rgba(112,119,242,0.50), 19, 0.12, 0, 3);
+    -fx-opacity: 1;
+}
+.app-shell .button.quality-check-button {
+    -fx-text-fill: nl-teal;
+    -fx-background-color: nl-subtle;
+    -fx-border-width: 1;
+    -fx-border-color: nl-border;
+    -fx-alignment: center;
+    -fx-padding: 13;
+}
+.app-shell .button.quality-check-button:hover { -fx-border-color: nl-teal; }
+.app-shell .button.report-download-button {
+    -fx-background-color: linear-gradient(to right, #158e88, #226a91);
+    -fx-text-fill: white;
+    -fx-alignment: center;
+    -fx-padding: 12 9;
+}
+.quality-ribbon {
+    -fx-background-color: linear-gradient(to right, nl-subtle, nl-card);
+    -fx-padding: 16 18;
+    -fx-border-color: nl-border;
+    -fx-border-width: 1 1 1 4;
+    -fx-border-radius: 12;
+    -fx-background-radius: 12;
+}
+.app-shell .quality-ribbon > .label:first-child {
+    -fx-text-fill: nl-muted;
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+}
+.app-shell .quality-status { -fx-font-size: 17px; -fx-font-weight: 800; -fx-text-fill: nl-teal; }
+.app-shell .quality-ribbon .muted-note { -fx-font-size: 11.5px; }
+.app-shell .report-output { -fx-font-family: "SF Mono", "Menlo", "Monospaced"; -fx-font-size: 12px; }
+.app-shell .nav-link:focused, .app-shell .button:focused {
+    -fx-border-color: nl-teal; -fx-border-width: 1;
+}
+.app-shell .text-field:focused, .app-shell .text-area:focused {
+    -fx-effect: dropshadow(gaussian, rgba(84,227,218,0.16), 11, 0.1, 0, 0);
+}
+
+/* Scrollable sidebar: no clipped actions when the Mac window is reduced. */
+.sidebar-scroll, .sidebar-scroll > .viewport {
+    -fx-background-color: nl-rail;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+}
+.sidebar-scroll .scroll-bar:vertical { -fx-background-color: nl-rail; -fx-pref-width: 6; }
+.sidebar-scroll .scroll-bar:vertical .thumb { -fx-background-color: nl-border; -fx-background-radius: 8; }
+.sidebar-scroll .scroll-bar:vertical .increment-button,
+.sidebar-scroll .scroll-bar:vertical .decrement-button { -fx-pref-height: 0; -fx-opacity: 0; }
+
+
+/* Horizon refinement · stable canvas ring, a clear interpretation card, context picker. */
+.app-shell.dark {
+    nl-bg: #071322;
+    nl-card: #0e2037;
+    nl-field: #0b1b30;
+    nl-muted: #a4bfd7;
+    nl-border: #264565;
+    nl-teal: #59eacb;
+}
+.score-ring {
+    -fx-min-width: 176; -fx-pref-width: 176; -fx-max-width: 176;
+    -fx-min-height: 176; -fx-pref-height: 176; -fx-max-height: 176;
+    -fx-alignment: center;
+}
+.app-shell .score-value {
+    -fx-font-size: 43px;
+    -fx-font-weight: 900;
+    -fx-text-fill: #f7fffe;
+    -fx-effect: dropshadow(gaussian, rgba(80,226,237,0.2), 11, 0.04, 0, 0);
+}
+.app-shell .score-denominator {
+    -fx-font-size: 11px; -fx-text-fill: #c5e5f6;
+}
+.app-shell .score-hero {
+    -fx-padding: 28 28 28 28;
+    -fx-min-height: 230;
+    -fx-background-color: linear-gradient(to bottom right, #093558, #1c3368 62%, #342f73 100%);
+    -fx-border-color: rgba(88,224,218,0.34);
+    -fx-border-width: 1.5;
+    -fx-border-radius: 22;
+    -fx-background-radius: 22;
+    -fx-effect: dropshadow(gaussian, rgba(5,14,49,0.31), 24, 0.11, 0, 7);
+}
+.app-shell .score-hero .summary-name {
+    -fx-font-size: 26px; -fx-font-weight: 900;
+}
+.app-shell .score-hero .muted-note {
+    -fx-text-fill: #c1d9ee;
+    -fx-font-size: 11.5px;
+}
+.score-method-card {
+    -fx-background-color: nl-field;
+    -fx-border-color: nl-border;
+    -fx-background-radius: 17;
+    -fx-border-radius: 17;
+    -fx-border-width: 1;
+    -fx-padding: 20 21;
+}
+.app-shell .score-method-card > .label:first-child {
+    -fx-font-size: 11px; -fx-font-weight: 900;
+    -fx-text-fill: nl-teal;
+}
+.app-shell .score-method-card .factor-summary-text {
+    -fx-text-fill: nl-text;
+    -fx-font-size: 13px;
+    -fx-line-spacing: 4px;
+}
+.app-shell .button.method-button {
+    -fx-background-color: linear-gradient(to right, #254c75, #2d497e);
+    -fx-text-fill: #e8f8ff;
+    -fx-alignment: center;
+    -fx-border-color: rgba(130,230,249,0.25);
+    -fx-border-radius: 10;
+}
+.app-shell .button.sample-button {
+    -fx-padding: 13 16;
+    -fx-background-color: linear-gradient(to right, #175c62, #214f7f);
+    -fx-text-fill: #eafffa;
+    -fx-border-color: rgba(122,255,210,0.28);
+    -fx-border-width: 1;
+    -fx-border-radius: 10;
+    -fx-alignment: center;
+}
+.app-shell .button.sample-button:hover { -fx-background-color: #286978; }
+.app-shell .status-pill {
+    -fx-font-size: 11px;
+    -fx-background-color: rgba(46,248,208,0.14);
+    -fx-text-fill: #78fce6;
+    -fx-padding: 9 13;
+}
+.app-shell .field-label { -fx-font-size: 10px;; }
+.app-shell .field-label .label { -fx-text-fill: nl-muted; }
+.app-shell .text-field:focused, .app-shell .combo-box-base:focused, .app-shell .text-area:focused {
+    -fx-border-color: #54dddf;
+    -fx-effect: dropshadow(gaussian, rgba(44,216,206,0.18), 9, 0.03, 0, 0);
+}
+
+/* Horizon+ · Micronutrient Atlas: restrained laboratory dashboard aesthetic. */
+.app-shell .micro-input-card {
+    -fx-padding: 19 18 22 18;
+    -fx-background-color: linear-gradient(to bottom right, nl-subtle, nl-card);
+    -fx-background-radius: 18;
+    -fx-border-radius: 18;
+    -fx-border-width: 1;
+    -fx-border-color: nl-border;
+}
+.app-shell .micro-input-card > .label:first-child {
+    -fx-text-fill: nl-teal;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+}
+.app-shell .micro-summary {
+    -fx-padding: 17 18;
+    -fx-background-radius: 18;
+    -fx-background-color: nl-field;
+    -fx-border-radius: 18;
+    -fx-border-color: nl-border;
+    -fx-border-width: 1;
+}
+.app-shell .micro-summary .label {
+    -fx-font-weight: bold;
+    -fx-text-fill: nl-text;
+}
+.app-shell .micro-count {
+    -fx-text-fill: nl-teal;
+    -fx-font-size: 11px;
+    -fx-background-color: nl-subtle;
+    -fx-padding: 5 10;
+    -fx-background-radius: 12;
+}
+.app-shell .micro-tile {
+    -fx-padding: 13 12;
+    -fx-pref-width: 132;
+    -fx-min-width: 120;
+    -fx-background-radius: 12;
+    -fx-background-color: nl-card;
+    -fx-border-color: nl-border;
+    -fx-border-width: 1;
+    -fx-border-radius: 12;
+}
+.app-shell .micro-tile .micro-tile-name {
+    -fx-text-fill: nl-muted;
+    -fx-font-size: 9px;
+    -fx-font-weight: bold;
+}
+.app-shell .micro-tile .micro-tile-value {
+    -fx-text-fill: nl-teal;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+}
+.app-shell .micro-tile .micro-tile-value.micro-unreported {
+    -fx-text-fill: nl-muted;
+}

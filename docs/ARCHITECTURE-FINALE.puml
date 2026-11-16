@@ -1,0 +1,76 @@
+@startuml
+skinparam packageStyle rectangle
+skinparam classAttributeIconSize 0
+left to right direction
+package "User interfaces (MVC Views)" {
+class NutriLensGUI
+class NutriLensCLI
+}
+package "Application controller" {
+class ProductAnalysisController
+}
+package "Domain / service" {
+class ProductAnalysisFacade <<Facade>>
+class NutritionAnalyzer
+class ProductDataQualityService
+class HtmlAnalysisReportService
+class IngredientResearchAgent
+class ProductChatSession
+class IngredientRiskAssessmentService
+class ScoringEngine
+interface ScoringStrategy <<Strategy>>
+class StandardScoringStrategy
+interface AnalysisObserver <<Observer>>
+}
+package "External integrations" {
+interface OCRProvider <<Adapter target>>
+class TesseractOCRAdapter <<Adapter>>
+interface BarcodeScanner <<Adapter target>>
+class ZXingBarcodeAdapter <<Adapter>>
+interface LLMClient <<Adapter target>>
+class OpenAILLMAdapter <<Adapter>>
+class OllamaLLMAdapter <<Adapter>>
+interface IngredientEvidenceSource
+class PubMedEvidenceAdapter
+class OpenFoodFactsAdapter
+}
+package "Models and repository" {
+class Product
+class Ingredient
+class NutritionFacts
+class ProductAnalysis
+class ScoreBreakdown
+interface AnalysisRepository
+class JsonAnalysisRepository
+}
+NutriLensGUI --> ProductAnalysisController
+NutriLensCLI --> ProductAnalysisController
+ProductAnalysisController --> ProductAnalysisFacade
+ProductAnalysisController --> OCRProvider
+ProductAnalysisController --> BarcodeScanner
+ProductAnalysisController --> IngredientResearchAgent
+ProductAnalysisController --> AnalysisRepository
+ProductAnalysisFacade --> NutritionAnalyzer
+ProductAnalysisFacade --> ScoringEngine
+ProductAnalysisFacade --> AnalysisObserver : notifies
+ScoringEngine --> ScoringStrategy : delegates
+ScoringStrategy <|.. StandardScoringStrategy
+OCRProvider <|.. TesseractOCRAdapter
+BarcodeScanner <|.. ZXingBarcodeAdapter
+LLMClient <|.. OpenAILLMAdapter
+LLMClient <|.. OllamaLLMAdapter
+IngredientResearchAgent --> LLMClient
+IngredientResearchAgent --> IngredientRiskAssessmentService
+IngredientResearchAgent --> IngredientEvidenceSource
+IngredientResearchAgent --> ProductChatSession
+ProductChatSession --> LLMClient
+IngredientEvidenceSource <|.. PubMedEvidenceAdapter
+AnalysisRepository <|.. JsonAnalysisRepository
+ProductAnalysisFacade --> ProductAnalysis : creates
+ProductAnalysis --> Product
+ProductAnalysis --> Ingredient : contains
+ProductAnalysis --> ScoreBreakdown : contains
+Product --> NutritionFacts : has
+ProductDataQualityService --> Product : checks
+HtmlAnalysisReportService --> ProductAnalysis : renders
+@enduml

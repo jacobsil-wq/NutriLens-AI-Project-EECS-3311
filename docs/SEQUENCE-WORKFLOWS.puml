@@ -1,0 +1,53 @@
+@startuml
+actor User
+participant NutriLensGUI
+participant ProductAnalysisController
+participant TesseractOCRAdapter
+participant NutritionParser
+participant ProductDataQualityService
+participant ProductAnalysisFacade
+participant JsonAnalysisRepository
+User -> NutriLensGUI: Upload nutrition label image
+NutriLensGUI -> ProductAnalysisController: scanLabel(path)
+ProductAnalysisController -> TesseractOCRAdapter: extractText(path)
+loop PSM 3, 4, 6 as required
+TesseractOCRAdapter -> TesseractOCRAdapter: OCR candidate / confidence / coverage
+end
+TesseractOCRAdapter --> ProductAnalysisController: OCRResult
+ProductAnalysisController -> NutritionParser: parse(text)
+NutritionParser --> ProductAnalysisController: ParsedNutritionLabel
+ProductAnalysisController --> NutriLensGUI: LabelScanResult
+NutriLensGUI -> User: show editable values
+User -> NutriLensGUI: correct fields / Review label quality
+NutriLensGUI -> ProductDataQualityService: review(product)
+ProductDataQualityService --> NutriLensGUI: review findings
+User -> NutriLensGUI: Analyze
+NutriLensGUI -> ProductAnalysisController: submitProduct(product)
+ProductAnalysisController -> ProductAnalysisFacade: analyzeProduct(product)
+ProductAnalysisFacade --> NutriLensGUI: completed analysis
+User -> NutriLensGUI: Save Analysis
+NutriLensGUI -> ProductAnalysisController: saveAnalysis(result)
+ProductAnalysisController -> JsonAnalysisRepository: save(result)
+JsonAnalysisRepository --> User: saved ID
+@enduml
+
+@startuml
+actor User
+participant NutriLensCLI
+participant IngredientResearchAgent
+participant IngredientRiskAssessmentService
+participant PubMedEvidenceAdapter
+participant LLMClient
+User -> NutriLensCLI: Integrated Research + Risk (ingredient)
+NutriLensCLI -> IngredientResearchAgent: investigateIngredient(name, withAi)
+IngredientResearchAgent -> IngredientRiskAssessmentService: assess(name)
+IngredientRiskAssessmentService --> IngredientResearchAgent: curated findings or Unassessed
+IngredientResearchAgent -> PubMedEvidenceAdapter: search(name)
+PubMedEvidenceAdapter --> IngredientResearchAgent: article metadata (unreviewed)
+opt reviewed profile AND optional AI requested
+IngredientResearchAgent -> LLMClient: generate(reviewed evidence prompt)
+LLMClient --> IngredientResearchAgent: synthesis OR explicit error
+end
+IngredientResearchAgent --> NutriLensCLI: reviewed vs unreviewed vs AI sections
+NutriLensCLI --> User: report, limitations and source links
+@enduml

@@ -1,0 +1,78 @@
+@startuml
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+
+package "Presentation / MVC" {
+  class NutriLensGUI
+  class NutriLensCLI
+  class ProductAnalysisController {
+    +submitProduct(product): ProductAnalysis
+    +calculateForServing(analysis, grams): NutritionFacts
+  }
+}
+
+package "Domain" {
+  class Product
+  class NutritionFacts
+  class Ingredient
+  class ProductAnalysis
+  class ScoreBreakdown
+}
+
+package "Application Services / Facade + Observer" {
+  interface AnalysisObserver {
+    +onProgress(message)
+  }
+  class ProductAnalysisFacade {
+    +analyzeProduct(product): ProductAnalysis
+    +addObserver(observer)
+    +removeObserver(observer)
+    -notifyObservers(message)
+  }
+  class InputValidator
+  class IngredientParser
+  class NutritionAnalyzer
+  class ServingCalculator
+}
+
+package "Strategy" {
+  interface ScoringStrategy {
+    +score(product, ingredients): ScoreBreakdown
+  }
+  class StandardScoringStrategy
+  class ScoringEngine {
+    +calculateScore(product, ingredients): ScoreBreakdown
+    +setStrategy(strategy)
+  }
+}
+
+NutriLensGUI --> ProductAnalysisController
+NutriLensCLI --> ProductAnalysisController
+ProductAnalysisController --> ProductAnalysisFacade
+ProductAnalysisController --> ServingCalculator
+ProductAnalysisFacade --> InputValidator
+ProductAnalysisFacade --> IngredientParser
+ProductAnalysisFacade --> NutritionAnalyzer
+ProductAnalysisFacade --> ScoringEngine
+ProductAnalysisFacade o--> AnalysisObserver : broadcasts
+NutriLensGUI ..> AnalysisObserver : subscribes via callback
+NutriLensCLI ..> AnalysisObserver : subscribes via callback
+ScoringEngine --> ScoringStrategy : delegates
+ScoringStrategy <|.. StandardScoringStrategy
+Product --> NutritionFacts : contains
+ProductAnalysis --> Product : analyzed
+ProductAnalysis "1" o-- "0..*" Ingredient : parsed ingredients
+ProductAnalysis --> NutritionFacts : normalized values
+ProductAnalysis --> ScoreBreakdown : holds
+
+note bottom of ScoringEngine
+Real Strategy delegation now implemented.
+end note
+note bottom of Product
+Ingredient is NOT a subtype of NutritionFacts.
+end note
+note bottom of ProductAnalysis
+Evidence adapters and persistence are not yet implemented;
+they must be added to the updated Stage 2 UML once real.
+end note
+@enduml

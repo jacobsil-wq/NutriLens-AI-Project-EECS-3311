@@ -1,0 +1,77 @@
+# NutriLens AI — Git exclusions
+# Keep source code, pom.xml, docs/, UML, tests, sample data and the final report tracked.
+
+# Java / Maven build artifacts
+target/
+build/
+out/
+*.class
+*.jar
+*.war
+*.ear
+*.hprof
+hs_err_pid*
+replay_pid*
+
+# IDE / editor state
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+.factorypath
+*.swp
+*.swo
+*~
+
+# macOS / OS-specific clutter
+.DS_Store
+.AppleDouble
+.LSOverride
+Thumbs.db
+Desktop.ini
+
+# Local credentials and provider-specific configuration
+.env
+.env.*
+!.env.example
+!.env.sample
+config.local.json
+config.local.yaml
+config.local.yml
+config.local.properties
+*.local.json
+*.local.properties
+secrets.json
+secrets.yaml
+secrets.yml
+credentials.json
+service-account.json
+*.pem
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.key
+
+# User data and transient application files
+.nutrilens/
+analyses.json
+analyses-*.tmp
+*.log
+*.tmp
+*.bak
+
+# Local exports / recordings (keep deliberately published docs/sample reports)
+/exports/
+/recordings/local/
+/nutrilens-cli-report.txt
+/nutrilens-cli-report.html
+
+# Python / Conda tools sometimes used for image/OCR preparation
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/

@@ -1,0 +1,69 @@
+@startuml
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+left to right direction
+
+package "Presentation (MVC)" {
+  class NutriLensGUI
+  class NutriLensCLI
+  class ProductAnalysisController
+}
+package "Domain" {
+  class Product
+  class NutritionFacts
+  class ProductAnalysis
+  class Ingredient
+  class IngredientRiskReport
+}
+package "Application" {
+  class ProductAnalysisFacade <<Facade>>
+  interface AnalysisObserver <<Observer>>
+  class IngredientResearchAgent
+  class ProductChatSession
+  class IngredientRiskAssessmentService
+  class ProductRiskScreeningService
+  class SavedProductRecommendationService
+}
+package "Scoring Strategy" {
+  class ScoringEngine
+  interface ScoringStrategy <<Strategy>>
+  class StandardScoringStrategy
+}
+package "External Adapters" {
+  interface LLMClient
+  class OpenAILLMAdapter <<Adapter>>
+  interface IngredientEvidenceSource
+  class PubMedEvidenceAdapter <<Adapter>>
+  class OpenFoodFactsAdapter <<Adapter>>
+  class TesseractOCRAdapter <<Adapter>>
+  class ZXingBarcodeAdapter <<Adapter>>
+}
+package "Persistence" {
+  interface AnalysisRepository
+  class JsonAnalysisRepository
+}
+NutriLensGUI --> ProductAnalysisController
+NutriLensCLI --> ProductAnalysisController
+ProductAnalysisController --> ProductAnalysisFacade
+ProductAnalysisController --> IngredientResearchAgent
+ProductAnalysisController --> AnalysisRepository
+ProductAnalysisFacade o--> AnalysisObserver : notifies
+ProductAnalysisFacade --> ScoringEngine
+ScoringEngine --> ScoringStrategy : delegates
+ScoringStrategy <|.. StandardScoringStrategy
+ProductAnalysis --> Product
+Product --> NutritionFacts : has
+ProductAnalysis --> Ingredient : lists
+IngredientResearchAgent --> ProductChatSession
+IngredientResearchAgent --> IngredientRiskAssessmentService
+IngredientResearchAgent --> IngredientEvidenceSource
+IngredientEvidenceSource <|.. PubMedEvidenceAdapter
+ProductChatSession --> LLMClient
+LLMClient <|.. OpenAILLMAdapter
+ProductRiskScreeningService --> IngredientRiskAssessmentService
+AnalysisRepository <|.. JsonAnalysisRepository
+ProductAnalysisController --> SavedProductRecommendationService
+ProductAnalysisController --> TesseractOCRAdapter
+ProductAnalysisController --> ZXingBarcodeAdapter
+ProductAnalysisController --> OpenFoodFactsAdapter
+@enduml
