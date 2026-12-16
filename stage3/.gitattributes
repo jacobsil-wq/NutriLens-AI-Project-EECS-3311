@@ -1,0 +1,9 @@
+# Preserve Markdown hard breaks and unified diff context markers.
+stage3-report.md whitespace=-blank-at-eol
+local-preflight-log.md whitespace=-blank-at-eol
+evidence/case-01-fix.diff whitespace=-blank-at-eol
+# The original course files use CRLF.
+course-demo/.dockerignore whitespace=cr-at-eol
+course-demo/evaluate.py whitespace=cr-at-eol
+course-demo/java_session.py whitespace=cr-at-eol
+course-demo/preflight.py whitespace=cr-at-eol

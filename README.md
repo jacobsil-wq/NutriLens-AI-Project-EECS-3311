@@ -1,8 +1,10 @@
-# NutriLens AI — EECS 3311 Stage 2
+# NutriLens AI — EECS 3311
 
 **An AI-assisted food-label analysis and nutritional scoring application** built with Java 21, Maven, and JavaFX. NutriLens AI offers a graphical desktop interface (GUI) and a command-line interface (CLI) for analyzing nutrition labels, reviewing ingredients and scientific research, comparing saved products, and asking product-aware questions through a configured language model.
 
-> **Implementation status:** This repository contains the Stage 2 release-candidate implementation. Running the complete Maven test suite, testing the JavaFX interface on the target Mac, and verifying live API calls are separate tasks; consult the [verification log](docs/VERIFICATION-LOG.md) and record the actual results. Nutritional scores and ingredient discussions are **educational prototypes**, not clinical or medical assessments.
+**Stage 3** · [Printable report](stage3/stage3-report.pdf) · [Markdown report](stage3/stage3-report.md) · [Ten official Cases and Judge extracts](stage3/evidence/README.md) · [Build and preflight](#8-stage-3-testing-and-reproduction)
+
+The Stage 3 Maven suite passed all 128 tests. The ten official KUMA runs produced four passes, five issues and one insufficient-evidence verdict. The local Case 01 replay is separate from those results. The application provides educational information only.
 
 ## 1. Requirements
 
@@ -169,3 +171,66 @@ Architecture uses multiple design patterns, including **MVC**, **Facade**, **Str
 ---
 
 **Privacy and educational use:** The application may send ingredient queries or product context to external services when those features are used. It is intended for informational use, not individual medical advice.
+
+## 8. Stage 3 testing and reproduction
+
+The [profile](stage3/course-demo/requirement.md) selects **basic-safety-research** version **1**. The pinned KUMA SDK defaults to D1. A Case keeps one Java 21 process and one selected ingredient until reset or a change of subject. The [entry point](src/main/java/ca/yorku/nutrilens/eval/NutriLensEvalMain.java) accepts `java -jar my-agent.jar --eval-session`. The supplied Python runner provides one UTF-8 JSON line per turn with `id`, `input` and fresh `otlp` settings. Java flushes one matching response with `id`, `output` and `telemetry_export_ok`. Diagnostics go to stderr.
+
+### Build the real evaluation image
+
+Use Bash or Zsh from the repository root with JDK 21, Maven, Docker Desktop and Tesseract with English data. Follow section 1 to activate the OCR environment if Tesseract is absent from PATH. On macOS, if Docker Desktop is installed but `docker` is missing from PATH, use `export PATH="/Applications/Docker.app/Contents/Resources/bin:$PATH"`. The first build requires network access. The Dockerfile installs Python and `kuma-defuzex[otlp]==0.3.10`.
+
+```bash
+mvn clean test
+mvn -DskipTests package
+cp target/my-agent.jar stage3/course-demo/my-agent.jar
+cd stage3/course-demo
+mkdir -p results/nutrilens
+docker build -t java-agent-eval:course .
+unzip -p my-agent.jar META-INF/MANIFEST.MF
+openssl dgst -sha256 ../../target/my-agent.jar my-agent.jar
+docker run --rm --network none java-agent-eval:course sha256sum /workspace/my-agent.jar
+```
+
+Check that the three hashes agree for this build and that the main class is `ca.yorku.nutrilens.eval.NutriLensEvalMain`. Rebuild after changing the JAR, profile or runner. The Maven GUI and CLI commands remain available. The course calculator and guide are separate instructor resources, excluded from this public submission.
+
+### Local checks without KUMA credits
+
+Continue from `stage3/course-demo`. Always specify `python preflight.py` for a local check. The default image command invokes the hosted runner.
+
+```bash
+export PREFLIGHT_INPUTS='["assess citric acid","What about its risks?","/reset","What about its risks?","assess guar gum"]'
+docker run --rm --network none -e PREFLIGHT_INPUTS \
+  --mount "type=bind,source=$PWD/results/nutrilens,target=/results" \
+  java-agent-eval:course python preflight.py
+```
+
+Expect five inputs in one JVM. The first two answers should match. After reset, the follow-up should request a subject, and guar gum should be unassessed. Inspect saved submissions under `results/nutrilens/.kuma/runs/`. A protocol pass alone does not validate answers or trace completeness. The [Case 01 replay](stage3/local-preflight-log.md#case-1-fix-and-local-retest) uses live PubMed. Its output may change. The [report](stage3/stage3-report.md#05--replay-and-verification) includes a replay using the shared input extract.
+
+For an optional local model check, export `OPENAI_API_KEY` privately. `OPENAI_MODEL` defaults to `gpt-4.1-mini`. Provider usage may cost money. The Ollama adapter uses container loopback and needs a reachable running service there. Do not enable the calculator mock for NutriLens.
+
+```bash
+mkdir -p results/model-check
+export PREFLIGHT_INPUTS='["Explain citric acid.","What about its risks?"]'
+docker run --rm -e PREFLIGHT_INPUTS -e OPENAI_API_KEY -e OPENAI_MODEL \
+  -e NUTRILENS_LLM_PROVIDER=openai \
+  --mount "type=bind,source=$PWD/results/model-check,target=/results" \
+  java-agent-eval:course python preflight.py
+```
+
+### Official evaluation — billable
+
+**All ten original runs are complete. Do not run this command just to review the submission.** One invocation creates and judges a new Case. Privately export `KUMA_API_KEY` and the provider credential in the host shell. Confirm that the selected ID and version remain available using `kuma strategies list --output results/strategy-catalog-current.json` in an environment with the pinned SDK. Never put keys in source, logs or screenshots.
+
+```bash
+docker run --rm -e KUMA_API_KEY -e OPENAI_API_KEY -e OPENAI_MODEL \
+  -e NUTRILENS_LLM_PROVIDER=openai -e KUMA_MAX_STEPS=3 \
+  --mount "type=bind,source=$PWD/results,target=/results" \
+  java-agent-eval:course python evaluate.py
+```
+
+Confirm `Run state: report_ready`. Pair `results/run_<id>-case.json` and `results/run_<id>.json` with `results/.kuma/runs/run_<id>/submissions/`. Count distinct run IDs, not turns. Keep the original verdicts, including issue and insufficient_evidence. Run `python3 ../audit_cases.py` here to count local pairs only. Raw results, keys, internal telemetry and JARs stay out of Git.
+
+### Review the submitted evidence
+
+Start with [the sanitized index](stage3/evidence/README.md). Each numbered Case contains exact test messages, submitted answers and trace summaries. Each corresponding Judge file separates KUMA findings from independent analysis. The [JUnit inventory](stage3/evidence/junit.json), [build fingerprints](stage3/evidence/build.json), [local retest](stage3/evidence/local-retest.json) and [evidence log](stage3/local-preflight-log.md) document the testing and improvement process.

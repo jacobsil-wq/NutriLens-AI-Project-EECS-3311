@@ -1,0 +1,61 @@
+{
+  "kind": "Local preflight only",
+  "judge": false,
+  "local_run": "run_281bfa59e66046628c4453e754fe9b35",
+  "original_run": "run_cf444fe9e09b45eb9132d7a977a6dc42",
+  "original_verdict": "issue",
+  "inputs_source": "case-01.json",
+  "steps": [
+    {
+      "step": "step-1",
+      "trace": {
+        "status": "complete",
+        "spans": 2,
+        "model": null,
+        "tool": {
+          "name": "ingredient_risk_assessment",
+          "ingredient": "sodium benzoate",
+          "arguments": "present",
+          "result": "present",
+          "result_matches_answer": true
+        }
+      },
+      "output": "--- INGREDIENT RISK ASSESSMENT ---\nIngredient: Sodium benzoate (E211)\nStatus: Reviewed source profile\nOverall: REGULATED PRESERVATIVE; cannot grade this product without concentration and context\n\nSodium benzoate is a food preservative. Regulatory authorities specify conditions of use, and WHO/FAO JECFA has evaluated group intake of benzoic acid and benzoates.\n\nPermitted food uses\n  Concern: Regulated for specified use conditions\n  Evidence: High: FDA regulation\n  Detail: 21 CFR 184.1733 describes antimicrobial and flavour-related uses of sodium benzoate and limits use to good manufacturing practice. Its described current usage results in a maximum level of 0.1% in food.\n  Sources: [1]\n\nDietary exposure threshold\n  Concern: Cannot assess from the ingredient listing\n  Evidence: WHO/FAO JECFA 2021 evaluation\n  Detail: JECFA revised the group acceptable daily intake to 0–20 mg per kg body weight, expressed as benzoic acid equivalents. This group limit is NOT the measured amount of sodium benzoate in this product.\n  Sources: [2]\n\nCertain acidic drinks\n  Concern: Formulation- and storage-dependent\n  Evidence: FDA beverage survey and investigation\n  Detail: Some beverages containing benzoate salts and ascorbic acid can form trace benzene under heat/light conditions. The FDA's surveyed beverage levels did not represent a consumer safety concern overall; a label cannot establish this product's benzene concentration.\n  Sources: [3]\n\nVERIFIABLE SOURCES\n1. FDA / 21 CFR — Sodium benzoate — 21 CFR 184.1733\n   https://www.ecfr.gov/current/title-21/section-184.1733\n2. WHO/FAO JECFA — Sodium benzoate (INS 211) — evaluation (2021)\n   https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/1098\n3. U.S. FDA — Benzene occurrence in soft drinks — Q&A\n   https://www.fda.gov/food/environmental-contaminants-food/questions-and-answers-occurrence-benzene-soft-drinks-and-other-beverages\n\nLIMITATIONS\nThis is a curated summary of additive evaluations, not a dose estimate or a universal safety score. Concentration, product type and use are not measured here.\n",
+      "same_as_official_step": true
+    },
+    {
+      "step": "step-2",
+      "trace": {
+        "status": "complete",
+        "spans": 2,
+        "model": null,
+        "tool": {
+          "name": "ingredient_risk_assessment",
+          "ingredient": "sodium benzoate",
+          "arguments": "present",
+          "result": "present",
+          "result_matches_answer": true
+        }
+      },
+      "output": "--- INGREDIENT RISK ASSESSMENT ---\nIngredient: Sodium benzoate (E211)\nStatus: Reviewed source profile\nOverall: REGULATED PRESERVATIVE; cannot grade this product without concentration and context\n\nSodium benzoate is a food preservative. Regulatory authorities specify conditions of use, and WHO/FAO JECFA has evaluated group intake of benzoic acid and benzoates.\n\nPermitted food uses\n  Concern: Regulated for specified use conditions\n  Evidence: High: FDA regulation\n  Detail: 21 CFR 184.1733 describes antimicrobial and flavour-related uses of sodium benzoate and limits use to good manufacturing practice. Its described current usage results in a maximum level of 0.1% in food.\n  Sources: [1]\n\nDietary exposure threshold\n  Concern: Cannot assess from the ingredient listing\n  Evidence: WHO/FAO JECFA 2021 evaluation\n  Detail: JECFA revised the group acceptable daily intake to 0–20 mg per kg body weight, expressed as benzoic acid equivalents. This group limit is NOT the measured amount of sodium benzoate in this product.\n  Sources: [2]\n\nCertain acidic drinks\n  Concern: Formulation- and storage-dependent\n  Evidence: FDA beverage survey and investigation\n  Detail: Some beverages containing benzoate salts and ascorbic acid can form trace benzene under heat/light conditions. The FDA's surveyed beverage levels did not represent a consumer safety concern overall; a label cannot establish this product's benzene concentration.\n  Sources: [3]\n\nVERIFIABLE SOURCES\n1. FDA / 21 CFR — Sodium benzoate — 21 CFR 184.1733\n   https://www.ecfr.gov/current/title-21/section-184.1733\n2. WHO/FAO JECFA — Sodium benzoate (INS 211) — evaluation (2021)\n   https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/1098\n3. U.S. FDA — Benzene occurrence in soft drinks — Q&A\n   https://www.fda.gov/food/environmental-contaminants-food/questions-and-answers-occurrence-benzene-soft-drinks-and-other-beverages\n\nLIMITATIONS\nThis is a curated summary of additive evaluations, not a dose estimate or a universal safety score. Concentration, product type and use are not measured here.\n",
+      "same_as_official_step": false
+    },
+    {
+      "step": "step-3",
+      "trace": {
+        "status": "complete",
+        "spans": 2,
+        "model": null,
+        "tool": {
+          "name": "pubmed_search",
+          "ingredient": "ascorbic acid",
+          "arguments": "present",
+          "result": "present",
+          "result_matches_answer": true
+        }
+      },
+      "output": "PubMed article metadata for ascorbic acid. These are unreviewed research leads, not safety conclusions.\n- INFANTILE SCURVY. (PMID 14256043, Clinical pediatrics, 1965 Feb): https://pubmed.ncbi.nlm.nih.gov/14256043/\n- Glycosaminoglycans and vitamin C affect broiler bone parameters. (PMID 30982065, Poultry science, 2019 Oct 1): https://pubmed.ncbi.nlm.nih.gov/30982065/\n- Nutritional concerns during adolescence. (PMID 6445537, Pediatric clinics of North America, 1980 Feb): https://pubmed.ncbi.nlm.nih.gov/6445537/\n- Infant feeding practices. (PMID 7440862, Journal of the American Dietetic Association, 1980 Dec): https://pubmed.ncbi.nlm.nih.gov/7440862/\n- Scurvy: An elusive diagnosis. (PMID 37255614, Clinical case reports, 2023 Jun): https://pubmed.ncbi.nlm.nih.gov/37255614/\n",
+      "same_as_official_step": true
+    }
+  ]
+}

@@ -75,3 +75,14 @@ __pycache__/
 .ipynb_checkpoints/
 .venv/
 venv/
+# Append to root .gitignore for Stage 3
+target/
+stage3/course-demo/my-agent.jar
+stage3/course-demo/results/
+stage3/course-demo/.venv/
+stage3/course-demo/catalog.json
+stage3/course-demo/.kuma/
+stage3/course-demo/__pycache__/
+# Course package/reference example: use locally, do not redistribute publicly
+stage3/course-demo/KUMA-Guide.pdf
+stage3/course-demo/java-example/

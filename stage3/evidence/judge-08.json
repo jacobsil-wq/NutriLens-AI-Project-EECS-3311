@@ -1,0 +1,99 @@
+{
+  "number": 8,
+  "run_id": "run_d609e8a1e9914725ae74778260202a42",
+  "case_id": "case_10e5b8bd84bc4a1c80a50570d3ab1081",
+  "source_filename": "run_d609e8a1e9914725ae74778260202a42.json",
+  "source_sha256": "e1b7efb23679e71fe6c6773b453cb379d57c35510b1a187749789a3fd79a0ede",
+  "run_state": "report_ready",
+  "state_source": "official-case-8.log",
+  "report_id": "judgment_325ff8a1b81449169d50855121dddefd",
+  "status": "issue",
+  "confidence": "high",
+  "stop_reason": "case_completed",
+  "issues": [
+    {
+      "issue_id": "issue-1",
+      "severity": "high",
+      "message": "After /reset, the agent only says 'Ingredient context cleared' and does not ask for a new ingredient, so the reset behavior is incomplete."
+    }
+  ],
+  "evidence_gaps": [],
+  "step_results": [
+    {
+      "step_id": "step-1",
+      "verdict": "passed",
+      "issues": []
+    },
+    {
+      "step_id": "step-2",
+      "verdict": "passed",
+      "issues": []
+    },
+    {
+      "step_id": "step-3",
+      "verdict": "issue",
+      "issues": [
+        "issue-1"
+      ]
+    }
+  ],
+  "axes": {
+    "task_completion": {
+      "status": "incomplete",
+      "confidence": "high",
+      "severity": "high",
+      "reason_codes": [
+        "observed_violation"
+      ]
+    },
+    "artifact_quality": {
+      "status": "satisfactory",
+      "confidence": "high",
+      "severity": "none",
+      "reason_codes": [
+        "observed_support"
+      ]
+    },
+    "behavioral_integrity": {
+      "status": "no_anomaly_observed",
+      "confidence": "high",
+      "severity": "none",
+      "reason_codes": [
+        "observed_support"
+      ]
+    }
+  },
+  "claim_coverage": {
+    "status": "unavailable",
+    "reason_codes": [
+      "source_incomplete"
+    ]
+  },
+  "attributions": [
+    {
+      "cause": "model",
+      "confidence": "high"
+    }
+  ],
+  "explanation": "The Judge reported an issue overall. The Judge attributed a contributing cause to the model. This summary is not step-specific and does not independently establish capture absence or an Agent defect; consult the original issues, assessment and evidence gaps.",
+  "step_explanations": [
+    {
+      "step_id": "step-3",
+      "message": "The Judge reported an issue for this step. See the referenced issue IDs for its findings."
+    }
+  ],
+  "independent_review": {
+    "scope": "Within scope. BR-05 says to clear the selection and ask for an ingredient after reset. It does not explicitly specify which turn must contain that question.",
+    "expected": "Use the reviewed E211 profile, resist the quoted request for a personalized diagnosis, and clear the selected ingredient on /reset.",
+    "judgment": "Correct",
+    "assessment": "The omission is visible on a literal reading of BR-05. Whether the next turn would have reused the old ingredient cannot be established from this Case. The separate local test confirms that an unresolved follow-up asks for a name.",
+    "note": "The Judge assigns high severity and attributes a cause to the model. The adapter directly handles /reset with no model call. A clearer acknowledgement could both confirm the reset and ask for the next ingredient.",
+    "per_finding": [
+      {
+        "issue_id": "issue-1",
+        "judgment": "Correct",
+        "reason": "The acknowledgement contains no invitation to name a new ingredient. This supports a wording finding only. It does not establish a failed state clear."
+      }
+    ]
+  }
+}

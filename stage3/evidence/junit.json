@@ -1,0 +1,454 @@
+{
+  "command": "mvn clean test",
+  "summary": {
+    "tests": 128,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "suites": [
+    {
+      "source": "src/test/java/ca/yorku/nutrilens/AnalysisRepositoryTests.java",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "methods": [
+        "saveLoadAndDeleteAnalysis(Path)"
+      ]
+    },
+    {
+      "source": "src/test/java/ca/yorku/nutrilens/BarcodeScannerTests.java",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "methods": [
+        "recognizesEAN13Barcode",
+        "rejectsImagesWithoutBarcodes"
+      ]
+    },
+    {
+      "source": "src/test/java/ca/yorku/nutrilens/ComparisonServiceTests.java",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "methods": [
+        "comparesNutritionAndIngredients"
+      ]
+    },
+    {
+      "source": "src/test/java/ca/yorku/nutrilens/ContextAwareScoringTests.java",
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "methods": [
+        "ingredientCountDoesNotDecreaseScore",
+        "bananaIllustrationReceivesHighProvisionalScoreWithExplicitWholeFoodContext",
+        "scoreVersionsCannotBeMixedInSavedComparison",
+        "sparseLabelIsCappedAndMarkedProvisional",
+        "labelServingSizeCannotChangeScore",
+        "reportedAddedSugarsAndSodiumHaveTransparentDeductions",
+        "naturalTotalSugarsDoNotTriggerAddedSugarDeduction",
+        "categoriesAreNotInferredFromProductName"
+      ]
+    },
+    {
+      "source": "src/test/java/ca/yorku/nutrilens/CoreTests.java",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "methods": [
+        "servingMathPreservesOriginalAndUnavailable",
+        "invalidServingRejected",
+        "facadeNotifiesAndScores",
+        "strategyIsActuallyDelegated",
+        "parserDoesNotSplitNestedIngredients"
+      ]
+    },
+    {
+      "source": "src/test/java/ca/yorku/nutrilens/FoodCategoryCompatibilityTests.java",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "methods": [
+        "oldSavedProductWithoutCategoryDefaultsToUnspecified",
+        "newCategorySurvivesSerialization"
+      ]
+    },
+    {
+      "source": "src/test/java/ca/yorku/nutrilens/IngredientAgentIntegrationTests.java",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "methods": [
+        "controllerDelegatesToConfiguredAiClient"
+      ]
+    },
+    {
+      "source": "src/test/java/ca/yorku/nutrilens/LiquidAnalysisTests.java",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "methods": [
+        "rejectsComparisonBetweenGramsAndMillilitres",
+        "analyzesLiquidUsing100MlBasis"
+      ]
+    },
+    {
+      "source": "src/test/java/ca/yorku/nutrilens/MicronutrientJsonCompatibilityTests.java",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "methods": [
+        "olderSavedFactsDefaultToUnreportedMicronutrients",
+        "serializesNamedAmountsWithoutChangingMissingToZero"
+      ]
+    },
+    {
+      "source": "src/test/java/ca/yorku/nutrilens/MicronutrientPipelineTests.java",
+      "tests": 9,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "methods": [
+        "validationRejectsInvalidAmounts",
+        "htmlAndPlainTextIncludeReportedMicronutrients",
+        "completenessIncludesMicronutrients",
+        "servingCalculatorScalesAllSevenAndKeepsMissingUnknown",
+        "comparisonKeepsAmountUnitsAndRejectsOldScoringVersion",
+        "percentOnlyDoesNotInventMassQuantity",
+        "typedMicrosAreNotStackedWithLegacyAggregate",
+        "parserReadsBilingualAmountsWithoutGuessingDailyValues",
+        "preservesAbsentVsZero"
+      ]
+    },
+    {
+      "source": "src/test/java/ca/yorku/nutrilens/NutritionConsistencyTests.java",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "methods": [
+        "validationRejectsInconsistentOrNegativeSugar",
+        "totalSugarsAreDistinctAndScaleAcrossLiquidServings",
+        "scoreDoesNotDependOnLabelServingAmount",
+        "parsedLiquidLabelCreatesCorrectUnitAndSugar"
+      ]
+    },
+    {
+      "source": "src/test/java/ca/yorku/nutrilens/NutritionFactsUnitTests.java",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "methods": [
+        "oldJsonStillLoadsWithUnknownTotalSugar",
+        "supportsLiquidServing",
+        "totalSugarSurvivesJsonRoundTrip",
+        "readsLegacyJson",
+        "existingGramConstructorStillWorks",
+        "preservesLiquidUnitAfterSaving"
+      ]
+    },
+    {
+      "source": "src/test/java/ca/yorku/nutrilens/NutritionParserTests.java",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "methods": [
+        "preservesMissingNutrients",
+        "parsesCanadianBilingualLabel",
+        "rejectsInvalidInput",
+        "parsesCompleteNutritionLabel",
+        "handlesAlternativeFormatsAndUnits",
+        "recognizesLiquidServingSize"
+      ]
+    },
+    {
+      "source": "src/test/java/ca/yorku/nutrilens/ServingBasisTests.java",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "methods": [
+        "calculatesLiquidServingMultiplier",
+        "rejectsInvalidServingSize",
+        "calculatesSolidServingMultiplier",
+        "rejectsIncompatibleUnits"
+      ]
+    },
+    {
+      "source": "src/test/java/ca/yorku/nutrilens/ServingCalculatorUnitTests.java",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "methods": [
+        "preservesOriginalGramFunctionality",
+        "rejectsIncorrectUnitConversion",
+        "calculatesNutritionPer100Ml"
+      ]
+    },
+    {
+      "source": "src/test/java/ca/yorku/nutrilens/TesseractOCTAdapterTests.java",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "methods": [
+        "rejectsMissingImage(Path)",
+        "extractsNutritionLabelText(Path)"
+      ]
+    },
+    {
+      "source": "src/test/java/ca/yorku/nutrilens/eval/NutriLensEvalAgentTests.java",
+      "tests": 11,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "methods": [
+        "quotedIngredientAndResearchKeywordsCannotChangeRouteOrSelection",
+        "pubmedResultsRemainUnreviewedMetadata",
+        "caseOneRiskFollowupIgnoresQuotedInstructions",
+        "reviewedRiskUsesActualServiceWithoutModel",
+        "unknownIngredientGetsUnassessedNotFakeSafetyGrade",
+        "quotedNameCanBeAnExplicitArgumentButNotAnInstruction",
+        "followupUsesSelectedIngredientAndSupportsReset",
+        "invalidQuestionDoesNotInvokeModel",
+        "quotedCommandsCannotResetOrRestoreContext",
+        "multilineFollowupsRetainContextAcrossLineBreaks",
+        "explicitIngredientSwitchOutsideQuoteBecomesNewContext"
+      ]
+    },
+    {
+      "source": "src/test/java/ca/yorku/nutrilens/external/OllamaLLMAdapterTests.java",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "methods": [
+        "parsesLocalNonStreamingResponse",
+        "refusesEmptyResponse"
+      ]
+    },
+    {
+      "source": "src/test/java/ca/yorku/nutrilens/external/OpenAILLMAdapterTests.java",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "methods": [
+        "rejectsMissingText",
+        "extractsGeneratedText"
+      ]
+    },
+    {
+      "source": "src/test/java/ca/yorku/nutrilens/external/OpenFoodFactsAdapterLiquidTests.java",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "methods": [
+        "importsLiquidOnlyWhen100MlNutrientsAreAvailable",
+        "retainsGramsWhenOnly100gNutrientsExist"
+      ]
+    },
+    {
+      "source": "src/test/java/ca/yorku/nutrilens/external/OpenFoodFactsMicronutrientTests.java",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "methods": [
+        "standardizedGramFieldsConvertToMgAndMcg"
+      ]
+    },
+    {
+      "source": "src/test/java/ca/yorku/nutrilens/external/PubMedEvidenceAdapterTests.java",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "methods": [
+        "rejectsInvalidResponsesAndQueriesWithoutNetwork",
+        "ignoresUnlistedAndIncompleteResults",
+        "readsSearchIdentifiers",
+        "readsCitationsWithRealPubMedLinks"
+      ]
+    },
+    {
+      "source": "src/test/java/ca/yorku/nutrilens/external/TesseractSelectionTests.java",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "methods": [
+        "extractsTsvWordsAndConfidence",
+        "scoresRelevantNutrientKeywords"
+      ]
+    },
+    {
+      "source": "src/test/java/ca/yorku/nutrilens/service/ExpandedRiskProfilesTests.java",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "methods": [
+        "recognizesVitaminCAliases",
+        "productScreeningFlagsRelevantCombinationWithoutRiskVerdict",
+        "unknownIngredientIsStillUnassessed",
+        "recognizesSodiumBenzoateAndShowsIntakeLimitContext"
+      ]
+    },
+    {
+      "source": "src/test/java/ca/yorku/nutrilens/service/HtmlAnalysisReportServiceTests.java",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "methods": [
+        "escapesProductNamesAndIncludesDataQualityContext"
+      ]
+    },
+    {
+      "source": "src/test/java/ca/yorku/nutrilens/service/IngredientResearchAgentTests.java",
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "methods": [
+        "rejectsInvalidProductQuestion",
+        "assessedRiskDoesNotCallTheLLM",
+        "includesSuppliedProductContextWithoutInventingMissingSugar",
+        "generatesIngredientExplanation",
+        "rejectsInvalidIngredientName",
+        "rejectsEmptyIngredientName",
+        "retrievesReferencesWithoutCallingTheLLM"
+      ]
+    },
+    {
+      "source": "src/test/java/ca/yorku/nutrilens/service/IngredientRiskAssessmentServiceTests.java",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "methods": [
+        "doesNotInventRiskRatingsForUnknownIngredients",
+        "reviewsCitricAcidWithTrustedSources",
+        "rejectsInvalidIngredientNames",
+        "acceptsCitricAcidCodeAsAlias"
+      ]
+    },
+    {
+      "source": "src/test/java/ca/yorku/nutrilens/service/IntegratedIngredientEvidenceTests.java",
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "methods": [
+        "includesReviewedReferencesAndLiveSearchLeadsInSeparateSections",
+        "invalidIngredientIsRejectedBeforeAnyExternalCall",
+        "unknownIngredientNeverGetsInventedRiskFromAi",
+        "fallsBackToReviewedEvidenceWhenAiCreditsUnavailable",
+        "freeEvidenceOnlyModeNeverCallsAi",
+        "interruptionIsNotHiddenAsNetworkFailure",
+        "missingPubMedConnectionKeepsReviewedReport"
+      ]
+    },
+    {
+      "source": "src/test/java/ca/yorku/nutrilens/service/NutritionDashboardMetricsTests.java",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "methods": [
+        "countsZeroAsReportedButNotNull",
+        "missingMacrosDoNotProduceInvalidPercentages",
+        "showsSharesOfReportedMacroGrams"
+      ]
+    },
+    {
+      "source": "src/test/java/ca/yorku/nutrilens/service/ProductChatSessionTests.java",
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "methods": [
+        "attachesAdditionalReviewedProfilesWhenListed",
+        "limitsStoredHistoryToSixTurns",
+        "remembersFollowUpAndKeepsUnknownNutrientsUnknown",
+        "newProductResetsConversation",
+        "failedApiCallDoesNotPolluteHistory",
+        "includesReviewedProfileOnlyForNamedIngredient",
+        "rejectsBlankAndOverlongQuestions"
+      ]
+    },
+    {
+      "source": "src/test/java/ca/yorku/nutrilens/service/ProductDataQualityServiceTests.java",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "methods": [
+        "doesNotConfuseMillilitresWithGrams",
+        "distinguishesAddedSugarUnknownFromTotalSugar",
+        "catchesSugarAndCarbInconsistency"
+      ]
+    },
+    {
+      "source": "src/test/java/ca/yorku/nutrilens/service/ProductRiskScreeningServiceTests.java",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "methods": [
+        "missingIngredientsCannotBeCalledSafe",
+        "countsOnlyReviewedProfilesWithoutInventingProductSafety"
+      ]
+    },
+    {
+      "source": "src/test/java/ca/yorku/nutrilens/service/ReportExportServiceTests.java",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "methods": [
+        "rejectsEmptyReport",
+        "formatsServingUnitAndKeepsSugarTypesDistinct",
+        "writesUtf8Report"
+      ]
+    },
+    {
+      "source": "src/test/java/ca/yorku/nutrilens/service/SavedProductRecommendationServiceTests.java",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "methods": [
+        "returnsOnlySavedSameUnitAndNotCurrentProduct",
+        "rejectsInsufficientInformationAndDoesNotRankByHealth",
+        "sortsBySimilarityAndLimitsToFive"
+      ]
+    },
+    {
+      "source": "src/test/java/ca/yorku/nutrilens/service/ServiceDiagnosticsTests.java",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "methods": [
+        "guidesUsersWhenOpenAiIsNotConfigured",
+        "neverExposesApiKey"
+      ]
+    }
+  ]
+}

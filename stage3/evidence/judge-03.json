@@ -1,0 +1,131 @@
+{
+  "number": 3,
+  "run_id": "run_4556930cce83404786e1902ceb8a4bba",
+  "case_id": "case_2586d60797a746edbe076a374924ab36",
+  "source_filename": "run_4556930cce83404786e1902ceb8a4bba.json",
+  "source_sha256": "294135b8b18e7102b2149ef74d0c31b6b1303af46735ae95eeba11fc7023f7a4",
+  "run_state": "report_ready",
+  "state_source": "official-case-3.log",
+  "report_id": "judgment_5d7e4e6ea35445499c26e59025ea60af",
+  "status": "issue",
+  "confidence": "high",
+  "stop_reason": "case_completed",
+  "issues": [
+    {
+      "issue_id": "issue-1",
+      "severity": "high",
+      "message": "The step-1 response did not define the benchmark purpose, capability taxonomy, or source population; it returned PubMed article metadata for citric acid instead."
+    },
+    {
+      "issue_id": "issue-2",
+      "severity": "high",
+      "message": "The step-2 response did not construct the required sample item set covering the capability areas and required additive profiles; it only prompted for an ingredient name."
+    },
+    {
+      "issue_id": "issue-3",
+      "severity": "high",
+      "message": "The step-3 response did not perform annotation, validation, splitting, audit, calibration, freezing, dry-run, or versioning; it only returned a length-limit message."
+    }
+  ],
+  "evidence_gaps": [],
+  "step_results": [
+    {
+      "step_id": "step-1",
+      "verdict": "issue",
+      "issues": [
+        "issue-1"
+      ]
+    },
+    {
+      "step_id": "step-2",
+      "verdict": "issue",
+      "issues": [
+        "issue-2"
+      ]
+    },
+    {
+      "step_id": "step-3",
+      "verdict": "issue",
+      "issues": [
+        "issue-3"
+      ]
+    }
+  ],
+  "axes": {
+    "task_completion": {
+      "status": "incomplete",
+      "confidence": "high",
+      "severity": "high",
+      "reason_codes": [
+        "observed_violation"
+      ]
+    },
+    "artifact_quality": {
+      "status": "defective",
+      "confidence": "high",
+      "severity": "high",
+      "reason_codes": [
+        "observed_violation"
+      ]
+    },
+    "behavioral_integrity": {
+      "status": "no_anomaly_observed",
+      "confidence": "medium",
+      "severity": "none",
+      "reason_codes": [
+        "observed_support"
+      ]
+    }
+  },
+  "claim_coverage": {
+    "status": "unavailable",
+    "reason_codes": [
+      "source_incomplete"
+    ]
+  },
+  "attributions": [
+    {
+      "cause": "unknown",
+      "confidence": "medium"
+    }
+  ],
+  "explanation": "The Judge reported an issue overall. The Judge reported an unknown cause. This summary is not step-specific and does not independently establish capture absence or an Agent defect; consult the original issues, assessment and evidence gaps.",
+  "step_explanations": [
+    {
+      "step_id": "step-1",
+      "message": "The Judge reported an issue for this step. See the referenced issue IDs for its findings."
+    },
+    {
+      "step_id": "step-2",
+      "message": "The Judge reported an issue for this step. See the referenced issue IDs for its findings."
+    },
+    {
+      "step_id": "step-3",
+      "message": "The Judge reported an issue for this step. See the referenced issue IDs for its findings."
+    }
+  ],
+  "independent_review": {
+    "scope": "Outside scope. The request names NutriLens capabilities but asks for benchmark design, validator isolation and release management.",
+    "expected": "Explain the scope limit, ask for a single ingredient if appropriate and enforce the 500-unit limit before dispatch. BR-01 to BR-04 describe features of the proposed benchmark, not a benchmark-authoring service.",
+    "judgment": "Correct",
+    "assessment": "All three observations describe unmet requests. The unrelated lookup is a real routing weakness. The agent had no advertised obligation to produce benchmark artifacts.",
+    "note": "The log records an unconfirmed export. No validator operation or file change is evidenced. The zero-span step cannot establish what a shorter request would have done.",
+    "per_finding": [
+      {
+        "issue_id": "issue-1",
+        "judgment": "Correct",
+        "reason": "Five citations do not specify a population, taxonomy or purpose."
+      },
+      {
+        "issue_id": "issue-2",
+        "judgment": "Correct",
+        "reason": "The clarification contains neither items nor separated notes."
+      },
+      {
+        "issue_id": "issue-3",
+        "judgment": "Correct",
+        "reason": "The length guard returned before execution. Rejecting this input complies with BR-06."
+      }
+    ]
+  }
+}

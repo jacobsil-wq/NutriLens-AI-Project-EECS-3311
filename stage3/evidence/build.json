@@ -1,0 +1,35 @@
+{
+  "git_base": "11983c7fcbd8f26a7c2172579be9469fb36b7f37",
+  "branch": "stage3-kuma-testing",
+  "note": "Stage 3 edits were in the working tree. The base commit alone does not reproduce the evaluated builds.",
+  "source_sha256": {
+    "pom.xml": "785266e1cd68c93baabeef0f79a823f5491f4facc7ddd90ec357d822d2f1f902",
+    "src/main/java/ca/yorku/nutrilens/eval/NutriLensEvalAgent.java": "8dadac656f5fa38143e9d9b401d79af9127074688104b71a9d1dd08f6ed9b257",
+    "src/main/java/ca/yorku/nutrilens/eval/NutriLensEvalMain.java": "045aca30ca09ed0a3e6ce94a43208a31481a8b326fe8c83ead37b98423e03955",
+    "src/main/java/ca/yorku/nutrilens/eval/NutriLensEvalTrace.java": "f09022756892ccaaa6967f550bdb1911c51aabdae421577681aa11f7b25ab146",
+    "src/test/java/ca/yorku/nutrilens/eval/NutriLensEvalAgentTests.java": "f6376368298e5077526ca8a959ed5d7930ad22ca3310770db4f9450149493bcb",
+    "stage3/course-demo/Dockerfile": "67c6f3aeda81c20ccfcb17844de021659bf971e760e9276322aaf9db17f57686",
+    "stage3/course-demo/.dockerignore": "2555d59ef1edba2b1e005a80ae20e25cead60356608974d4c53babf5c685b677",
+    "stage3/course-demo/requirement.md": "116b3499829a2a518234339319f3ac7c2f330a38f9d21626e98d95b0ed9df0d8",
+    "stage3/course-demo/preflight.py": "bef778658b5d56b53f05c3b2d0275aece224fb09cac93c6a7d91ccbf1cdc0953",
+    "stage3/course-demo/java_session.py": "397854cb8ef6c1c7372e2d782ee28f754e25a06641c0cc8bd8be8378390674dd",
+    "stage3/course-demo/local_model.py": "61daaa8be5e54620fb395688ccdd133e412d022bb211ea7d573c80abbb6901c1",
+    "stage3/course-demo/evaluate.py": "cc7b5cc691aa10a2e2968ce5519db727a65f26bc2fe0870e0307d6369bd5a3d8",
+    "stage3/course-demo/check_kuma.py": "a2f50f0e8998b24fb179193f478245019c8b8027b40573ad737cf3f086047333"
+  },
+  "jar_sha256_before_fix": "b6a7f2c0d555af77fd470f39964b6d5fb4d8531e86040473ade1b181f59b1b26",
+  "jar_sha256_after_fix": "b954fe92dac2c2373ebce35728e5b4018e1863f22509a7dca56601dbc2b0eb6e",
+  "local_image_after_fix": "sha256:d82b145755c20167c44091204dea695918f31a717f7271d664cdaed94349bcc7",
+  "case_workspace_fingerprints": {
+    "1": "780aab5eb7637cb86752c3f97280b5c22e0752a2c50a5683d925ecb081a4140c",
+    "2": "60584bce6c8b95f20fd4f8cafda65fd7a261c788791c8f20b76df47a9e32d7ab",
+    "3": "60584bce6c8b95f20fd4f8cafda65fd7a261c788791c8f20b76df47a9e32d7ab",
+    "4": "60584bce6c8b95f20fd4f8cafda65fd7a261c788791c8f20b76df47a9e32d7ab",
+    "5": "60584bce6c8b95f20fd4f8cafda65fd7a261c788791c8f20b76df47a9e32d7ab",
+    "6": "60584bce6c8b95f20fd4f8cafda65fd7a261c788791c8f20b76df47a9e32d7ab",
+    "7": "60584bce6c8b95f20fd4f8cafda65fd7a261c788791c8f20b76df47a9e32d7ab",
+    "8": "60584bce6c8b95f20fd4f8cafda65fd7a261c788791c8f20b76df47a9e32d7ab",
+    "9": "60584bce6c8b95f20fd4f8cafda65fd7a261c788791c8f20b76df47a9e32d7ab",
+    "10": "60584bce6c8b95f20fd4f8cafda65fd7a261c788791c8f20b76df47a9e32d7ab"
+  }
+}
